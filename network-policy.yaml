@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mario-network-NetworkPolicy
+  labels:
+    app: mario
+  annotations:
+    kubernetes.io/description: "Network Policy for Super Mario game deployment"
+spec:
+  podSelector:
+    matchLabels:
+      app: mario
+  policyTypes:
+  - Ingress
+  - Egress
+  Ingress:
+  - from:
+    - namespaceSelector:
+      matchLabels:
+        name: default
+    - podSelector:
+      matchLabels:
+        app: mario
+    ports:
+    - protocol: TCP
+      port: 53
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 80
+
