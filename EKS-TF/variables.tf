@@ -27,7 +27,7 @@ variable "node_group_name" {
 variable "instance_types" {
   description = "EC2 instance types for node group"
   type        = list(string)
-  default     = ["t3.microm"]
+  default     = ["t3.micro"]
 }
 variable "desired_size" {
   description = "Desired number of worker nodes"
